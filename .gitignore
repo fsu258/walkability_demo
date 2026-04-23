@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Local raw downloads and processing cache
+data/raw/*.osm.pbf
+data/raw/*.osm.xml
+data/processed/
+
+# Smoke-test artifacts
+outputs/smoke/

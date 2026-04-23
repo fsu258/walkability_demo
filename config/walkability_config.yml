@@ -1,0 +1,104 @@
+project:
+  name: shanghai_central_walkability
+  output_crs: EPSG:32651
+  random_state: 42
+
+study_area:
+  city: Shanghai
+  country: China
+  districts:
+    - Huangpu District, Shanghai, China
+    - Xuhui District, Shanghai, China
+    - Changning District, Shanghai, China
+    - Jing'an District, Shanghai, China
+    - Putuo District, Shanghai, China
+    - Hongkou District, Shanghai, China
+    - Yangpu District, Shanghai, China
+
+grid:
+  cell_size_m: 500
+  smoke_max_cells: 20
+
+network:
+  type: walk
+  distances_m:
+    - 400
+    - 800
+    - 1200
+  nearest_poi_max_distance_m: 5000
+
+weights:
+  poi_accessibility: 0.70
+  network_morphology: 0.30
+  poi_count_component: 0.50
+  nearest_distance_component: 0.50
+
+poi_categories:
+  food_retail:
+    label: Food and retail
+    tags:
+      amenity:
+        - restaurant
+        - cafe
+        - fast_food
+        - marketplace
+        - convenience
+      shop: true
+  education:
+    label: Education
+    tags:
+      amenity:
+        - kindergarten
+        - school
+        - college
+        - university
+        - library
+  healthcare:
+    label: Healthcare
+    tags:
+      amenity:
+        - hospital
+        - clinic
+        - doctors
+        - dentist
+        - pharmacy
+  parks_green:
+    label: Parks and green space
+    tags:
+      leisure:
+        - park
+        - garden
+        - playground
+      landuse:
+        - grass
+        - recreation_ground
+      natural:
+        - wood
+        - grassland
+  transit:
+    label: Public transit
+    tags:
+      public_transport:
+        - station
+        - stop_position
+        - platform
+      railway:
+        - station
+        - subway_entrance
+      highway:
+        - bus_stop
+  culture_leisure:
+    label: Culture and leisure
+    tags:
+      amenity:
+        - cinema
+        - theatre
+        - arts_centre
+        - community_centre
+        - place_of_worship
+      tourism:
+        - museum
+        - attraction
+      leisure:
+        - sports_centre
+        - fitness_centre
